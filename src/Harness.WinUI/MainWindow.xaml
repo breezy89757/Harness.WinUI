@@ -563,6 +563,17 @@
                     </Button>
 
                     <Button
+                        x:Name="BackgroundButton"
+                        AutomationProperties.AutomationId="BackgroundButton"
+                        AutomationProperties.Name="{x:Bind local:Strings.BackgroundTitle}"
+                        VerticalAlignment="Bottom"
+                        Padding="10,8"
+                        ToolTipService.ToolTip="{x:Bind local:Strings.BackgroundTitle}"
+                        Click="BackgroundButton_Click">
+                        <FontIcon FontSize="16" Glyph="&#xE823;" />
+                    </Button>
+
+                    <Button
                         x:Name="AppsButton"
                         AutomationProperties.AutomationId="AppsButton"
                         AutomationProperties.Name="{x:Bind local:Strings.MyApps}"

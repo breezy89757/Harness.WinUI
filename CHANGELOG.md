@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- Background tasks (experimental, Debug builds only for now): a background host (`Harness.Host`) runs tasks on a schedule, once at a time, or by hand, while the app is
+  closed. A task can be described in one sentence and created from the draft; anything that writes or runs a command waits for your approval; a finished job notifies you
+  and opens as a conversation; memory and daily brief suggestions are accepted by you. The host listens on 127.0.0.1 only, with a token. Permissions and risks:
+  `docs/background-tasks-security.md`
 - Pinned apps (experimental): an HTML artifact can be pinned as an app from the artifact panel ("Pin as app"). It opens in a window of its own, from its
   own origin (`https://{id}.harness.miniapps`) with its own browser profile (localStorage stays between runs and goes when the app is unpinned), so apps
   never share storage, and with a Content-Security-Policy that allows only the hosts its manifest declares (`<script type="application/json"

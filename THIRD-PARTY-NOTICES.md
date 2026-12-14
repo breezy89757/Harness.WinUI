@@ -19,6 +19,7 @@ license texts are reproduced or linked at the end of this file.
 | ReverseMarkdown | MIT | https://github.com/mysticmind/reversemarkdown-net |
 | SQLitePCLRaw | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
 | SQLite | Public domain | https://sqlite.org/copyright.html |
+| Cronos (Harness.Host) | MIT | https://github.com/HangfireIO/Cronos |
 | Markdig | BSD-2-Clause | https://github.com/xoofx/markdig |
 | CommunityToolkit.Mvvm, CommunityToolkit.WinUI | MIT | https://github.com/CommunityToolkit |
 | Google.Protobuf | BSD-3-Clause | https://github.com/protocolbuffers/protobuf |

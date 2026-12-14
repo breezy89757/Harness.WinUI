@@ -44,6 +44,8 @@ public sealed partial class MainWindow
                 _ => OpenObservability(null), Always),
             new("memory", MemoryButton, "", () => Strings.MemoryTitle,
                 _ => OpenMemory(), Always),
+            new("background", BackgroundButton, "\uE823", () => Strings.BackgroundTitle,
+                _ => OpenBackgroundTasks(), Always),
             new("apps", AppsButton, "\uE718", () => Strings.MyApps,
                 at => _ = ShowMiniAppListAsync(), Always),
         ];

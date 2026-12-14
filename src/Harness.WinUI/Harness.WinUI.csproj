@@ -66,4 +66,22 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.5.1" />
   </ItemGroup>
 
+  <!-- The background host goes into "host" next to the app, which starts it by itself. Debug only for now: it isn't
+       self-contained, so the Store and portable builds don't include it yet. -->
+  <Target Name="IncludeBackgroundHost" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
+    <MSBuild Projects="..\Harness.Host\Harness.Host.csproj" Targets="Restore" Properties="Configuration=$(Configuration);_HostRestore=true" RemoveProperties="Platform;RuntimeIdentifier;SelfContained;OutDir" />
+    <MSBuild Projects="..\Harness.Host\Harness.Host.csproj" Targets="Build" Properties="Configuration=$(Configuration)" RemoveProperties="Platform;RuntimeIdentifier;SelfContained;OutDir">
+      <Output TaskParameter="TargetOutputs" ItemName="BackgroundHostAssembly" />
+    </MSBuild>
+    <PropertyGroup>
+      <BackgroundHostFolder>@(BackgroundHostAssembly->'%(RootDir)%(Directory)')</BackgroundHostFolder>
+    </PropertyGroup>
+    <ItemGroup>
+      <BackgroundHostFile Include="$(BackgroundHostFolder)**\*" />
+    </ItemGroup>
+    <!-- A host that is still running holds its files; the build goes on with the old ones. -->
+    <Copy SourceFiles="@(BackgroundHostFile)" DestinationFiles="@(BackgroundHostFile->'$(OutDir)host\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" Retries="0" ContinueOnError="true" />
+  </Target>
+
 </Project>

@@ -3,6 +3,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.UI.Xaml;
 using Harness.Core.Agent;
+using Harness.Core.Background;
 using Harness.Core.Config;
 using Harness.Core.Providers;
 using Harness.Core.Tools;
@@ -55,6 +56,14 @@ public partial class App : Application
         else
             AppPaths.MigrateLegacyDataRoot();
 
+        // Started by a click on a background task's notification: an app already open takes it over.
+        var job = AppLink.JobFrom(Environment.GetCommandLineArgs());
+        if (job is { } clicked && AppLink.TrySend(clicked))
+        {
+            Exit();
+            return;
+        }
+
         var preferences = AppPreferences.Load();
         Strings.Initialize(preferences.Language);
 
@@ -76,6 +85,25 @@ public partial class App : Application
 
         _window = new MainWindow(chatSession, options, startupError, needsProviderSetup, _tools);
         _window.Activate();
+        ListenForJobs((MainWindow)_window, job);
+    }
+
+    private static void ListenForJobs(MainWindow window, long? job)
+    {
+        try
+        {
+            if (Environment.ProcessPath is { } exe && !IsPackaged)
+                File.WriteAllText(AppLink.AppPathFile, exe);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Diagnostics.Log($"app path: {ex.Message}");
+        }
+        var stop = new CancellationTokenSource();
+        window.Closed += (_, _) => stop.Cancel();
+        _ = Task.Run(() => AppLink.ListenAsync(id => window.DispatcherQueue.TryEnqueue(() => window.OpenJobWhenReady(id)), stop.Token));
+        if (job is { } first)
+            window.OpenJobWhenReady(first);
     }
 
     /// <summary>

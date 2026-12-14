@@ -1,0 +1,10 @@
+# A task that writes: it stops and waits until you approve it in the app's 背景任務 window.
+name: 週報草稿
+trigger:
+  cron: "0 17 * * 5"     # 每週五 17:00
+instructions: |
+  讀工作資料夾裡的筆記檔，整理成一份週報，用 create_word_document 寫成 weekly.docx。
+folder: 'C:\Users\you\Documents\weekly'   # 改成你的資料夾；檔案工具只能在這裡面
+tools:
+  allow: [list_directory, read_file, create_word_document]
+approval_timeout_hours: 24                # 超過沒人回就當拒絕

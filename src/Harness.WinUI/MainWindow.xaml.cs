@@ -160,6 +160,7 @@ public sealed partial class MainWindow : Window, IChatMessageSink
         await RefreshTipsAsync();
         await ExecuteShellScriptAsync($"setDropHint({JsonSerializer.Serialize(Strings.DropHint)}); setCopyLabel({JsonSerializer.Serialize(Strings.CopyTooltip)});");
         await ViewModel.InitializeAsync();
+        _chatReady = true;
         InputTextBox.Focus(FocusState.Programmatic);
 
         _ = StartMcpAsync();

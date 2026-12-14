@@ -686,6 +686,7 @@ public sealed partial class ChatViewModel : ObservableObject, IToolApprover
             if (ReadOnlyModeNote() is { } modeNote)
                 forModel = modeNote + "\n\n" + forModel;
 
+            forModel = WithJobReport(forModel);
             session.WebSearch = WebSearch;
             await foreach (var evt in session.SendAsync(forModel, AppPreferences.ParseEffort(ReasoningEffort), cancellation.Token, attachments))
             {
@@ -986,6 +987,7 @@ public sealed partial class ChatViewModel : ObservableObject, IToolApprover
             _conversationId = conversation.Id;
             _conversationTitle = conversation.Title;
             _resumedFromHistory = false;
+            RememberJobReport(conversation);
             TasksLoader?.Invoke(await Task.Run(() => _history.LoadTasks(conversation.Id)).ConfigureAwait(true));
             await RefreshConversationCostAsync().ConfigureAwait(true);
             if (_chatSession is not null)

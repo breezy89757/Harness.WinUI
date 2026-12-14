@@ -1,0 +1,20 @@
+# Every morning: what deserves attention today, and suggestions you accept or dismiss in the app's 背景任務 window.
+# Nothing suggested runs or is remembered until you accept it.
+name: 每日簡報
+trigger:
+  cron: "30 8 * * 1-5"   # 平日 08:30
+instructions: |
+  幫我準備今天的簡報。依據：我存的筆記、最近背景工作的結果，以及工作資料夾裡的檔案（如果有）。
+  1. 簡短列出今天值得注意的事，每項說明依據是什麼。沒有就直接說沒有，不要湊數。
+  2. 有值得交給背景做的事，用 suggest_task 提出（最多三項），instructions 要寫到照著就能做。
+  3. 發現我值得長期記住的偏好或事實，才用 suggest_memory 提出；不確定就不要提。
+# folder: 'C:\Users\you\Documents\notes'   # 想讓它看的筆記資料夾
+tools:
+  allow: [list_directory, read_file, suggest_task, suggest_memory]
+permissions:
+  read_memory: true      # 要在 app 的 Settings 開啟記憶才讀得到
+recent_jobs: true        # 附上最近 7 天的背景工作與已提過的建議
+budget:
+  max_tokens: 100000
+  timeout_minutes: 5
+# 讀記憶的任務不建議再給 fetch_url 或 web_search：網頁內容可能誘導模型把筆記帶出去。

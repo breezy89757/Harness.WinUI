@@ -1,0 +1,17 @@
+# Copy to the host's tasks folder (%LOCALAPPDATA%\Harness.WinUI\host\tasks) and change the list to what you follow.
+name: 每日技術摘要
+trigger:
+  cron: "0 8 * * *"      # 本機時間 每天 08:00
+# model: 你的端點上較便宜的模型   # 不寫就用 Settings 裡目前的模型
+instructions: |
+  讀下面這些頁面，整理成一份繁體中文摘要：過去 24 小時的新版本與重要變更，每項附來源連結。
+  沒有新東西就直接說沒有。讀不到的頁面列出來。
+  - https://github.com/modelcontextprotocol/csharp-sdk/releases
+  - https://github.com/microsoft/agent-framework/releases
+  - https://github.com/microsoft/WindowsAppSDK/releases
+tools:
+  allow: [fetch_url]
+budget:
+  max_tokens: 200000
+  timeout_minutes: 10
+notify: on_done          # never = 不跳通知
